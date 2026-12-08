@@ -1,0 +1,43 @@
+[Português](Home)
+
+# Advanced Datacenter — Wiki
+
+Welcome to the wiki of **Advanced Datacenter** (by ZetrixPT), a digital storage mod for Minecraft **1.21.1 / NeoForge** where you build and run a datacenter: racks, drives, fiber optics, power and cooling.
+
+![Datacenter](images/screenshots/shot_front_day.png)
+
+## For players
+
+| Page | Contents |
+|---|---|
+| [Getting started](EN-Getting-Started) | Build your first network, step by step |
+| [Blocks and items](EN-Blocks-and-Items) | Everything the mod adds |
+| [Heat and cooling](EN-Heat-and-Cooling) | Temperature, hot/cold aisle, containment, chillers, immersion, PUE |
+| [Customers and billing](EN-Customers-and-Billing) | Contracts with SLA, uptime and payments |
+| [DataCoin](EN-DataCoin) | Mining with GPUs, balance, wallets, market and shop |
+| [Energy](EN-Energy) | FE consumption and how to power the network |
+| [Servers and compute](EN-Servers-and-Compute) | Chassis, motherboards, OS installation, CPU, RAM, GPU |
+| [Storage Array](EN-Storage-Array) | 12-drive shelves with RAID 0/1/5/6/10 |
+| [SAN](EN-SAN) | Volumes (LUNs) and mapping of terminals, modules and autocrafting |
+| [Cloud](EN-Cloud) | Terminals in any dimension, with latency |
+| [Production](EN-Production) | Ores, alloys, machines and simple/realistic mode |
+| [Multiblocks](EN-Multiblocks) | Arc furnace, crystal puller and cleanroom |
+| [Chip fabrication](EN-Chip-Fabrication) | From quartz to CPU: lithography and binning |
+| [Autocrafting](EN-Autocrafting) | Craft items from the network |
+| [Import, export and machines](EN-Import-and-Export) | Modules on chests, furnaces in autocrafting |
+| [Recipes](EN-Recipes) | How to craft every block and item |
+| [Configuration](EN-Configuration) | All options and what they do |
+
+📘 **PDF catalog** (Portuguese and English), with one chapter per part of the mod and all blocks, items, recipes and blueprints: attached to every [release](https://github.com/DarkGooden/datacenter/releases/latest)
+
+## For developers
+
+| Page | Contents |
+|---|---|
+| [Architecture](EN-Architecture) | How the code is organized and how the network works |
+| [Development](EN-Development) | Build, test, generate assets and screenshots |
+| [Roadmap](EN-Roadmap) | What comes next |
+
+## Current status
+
+**Version 0.8.0** — *Economy*: DataCoin mined with the GPUs, wallets, a market, a shop and cloud rental; burst and storage-rental customers; patterns with fluid outputs; English wiki. **0.7.0** — *Automation*: Wireless Terminal, redstone (Level Emitter, Stock Keeper), fluids in the network, processing patterns with fluids, aisle containment, customers with SLA and billing, sounds, advancements and the in-game Manual. **0.6.0** — *Advanced Datacenter*: hot/cold aisle, PUE, cross-dimension cloud and machines (from this mod and other mods) in autocrafting. **0.5.0** — a real GregTech-style datacenter: ores and alloys, machines and multiblocks, chip fabrication with lithography and binning, bare-metal servers with OS installation, SAN with volumes and mapping, own power. Before that: RAID, tapes, autocrafting, NOC.

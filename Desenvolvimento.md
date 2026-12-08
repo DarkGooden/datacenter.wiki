@@ -1,0 +1,92 @@
+# Desenvolvimento
+
+## Requisitos
+
+- **JDK 21** (ex.: `C:/Program Files/Android/openjdk/jdk-21.0.8`)
+- Python 3 + Pillow + numpy (só para gerar assets/imagens)
+- Stack: NeoForge **21.1.268**, ModDevGradle **2.0.149**, Gradle 8.14.3
+
+## Comandos
+
+```bash
+export JAVA_HOME="C:/Program Files/Android/openjdk/jdk-21.0.8"
+./gradlew build                                # jar em build/libs/
+./gradlew runClient                            # cliente de dev
+./gradlew runClient -PquickPlay=MeuMundo       # abre logo um mundo de run/saves/
+./gradlew runServer                            # servidor de dev (run/)
+```
+
+## Assets
+
+Texturas, modelos, blockstates, receitas, loot tables, tags e traduções são **gerados**:
+
+```bash
+python tools/generate_assets.py   # escreve em src/main/resources
+python tools/render_icons.py      # imagens da wiki: docs/wiki/images/items + gallery.png
+```
+
+Para mudar uma receita, tradução ou textura, edita o script e volta a correr. Podes também substituir PNGs por arte feita à mão (Blockbench, Aseprite) — nesse caso remove a função correspondente do script.
+
+## Testes
+
+### Testes unitários
+`./gradlew build` corre os testes JUnit de `src/test/java` (lógica pura, sem Minecraft: níveis de RAID, máscaras de LUN). O workflow `.github/workflows/build.yml` faz o mesmo em cada push e guarda o jar.
+
+### Smoke test no servidor
+**JEI:** o mod compila contra a API do JEI (`compileOnly`); o plugin está em `compat/jei`. Para testar com o JEI no cliente de desenvolvimento: `./gradlew runClient -Pjei`.
+
+**Jade:** o plugin está em `compat/jade` e compila contra o jar do Jade (Modrinth Maven, `compileOnly`). Testa com `./gradlew runClient -Pjade`; o showcase já o liga.
+
+O datapack `tools/datapacks/dctest` monta uma rede e verifica dezenas de comportamentos (rede, RAID, fitas, arrays, autocrafting, máquinas, multiblocos, litografia, instalação de SO, isolamento de LUNs). Corre tudo com `JAVA_HOME=<jdk21> tools/dctest.sh`: cria um mundo novo, espera por `DCTEST_DONE` e lista as linhas `DCTEST_*`. Ver [tools/datapacks/README.md](../../tools/datapacks/README.md).
+
+### Teste multijogador
+`JAVA_HOME=<jdk21> tools/mptest.sh` arranca o servidor de desenvolvimento (porta 25600, sem operadores) com o datapack `dcmp` e liga-lhe um cliente como **Rui** (`./gradlew runClient -PquickPlayServer=localhost:25600 -Pusername=Rui -Pshowcase`, pasta `run/client-Rui`). A rede é do jogador "Dev"; o Rui clica no terminal três vezes: sem ser membro (recusado), depois de `/datacenter members ... add Rui` (abre) e depois de o retirar (recusado). O script verifica no log do cliente que ecrã abriu em cada clique e escreve `MPTEST PASS` ou `MPTEST FAIL`.
+
+### Desempenho
+
+`JAVA_HOME=<jdk21> tools/perftest.sh` usa o datapack `dcperf`. Mede o tempo por tick (`/tick sprint 1200`) primeiro com o mundo vazio e depois com uma rede de 128 racks: 1024 servidores e 2048 discos cheios, itens a circular e uma encomenda de 4096 paus no autocrafting. Na v0.8: 0,18 ms/tick sem a rede e 0,68 ms/tick com ela.
+
+Para arrancar o servidor de desenvolvimento noutra pasta, por exemplo com os mods de um modpack, usa `./gradlew runServer -PserverDir=<pasta>`.
+
+### Screenshots da wiki (automático)
+```bash
+tools/showcase.sh
+```
+1. Cria o mundo `run/saves/Datacenter` com o datapack `dcshow` (cena de demonstração).
+2. Abre o cliente com `-PquickPlay=Datacenter -Pshowcase`.
+3. O `ShowcaseCapture` (só ativo com `-Ddatacenter.showcase=true`) ouve os marcadores `SHOT_*`/`GUI_*`/`HUD_*` no chat (`HUD_*`: com o HUD e a sobreposição do Jade visíveis), esconde o HUD, abre GUIs e tira screenshots do framebuffer.
+4. Copia tudo para `docs/wiki/images/screenshots/`.
+
+Funciona sem acesso ao ambiente de trabalho (não simula teclado/rato).
+
+## Wiki
+
+A wiki vive em `docs/wiki/` (fonte de verdade, versionada com o código). Para publicar na wiki do GitHub:
+
+```bash
+git clone https://github.com/<user>/<repo>.wiki.git ../datacenter-wiki
+cp -r docs/wiki/* ../datacenter-wiki/
+cd ../datacenter-wiki && git add -A && git commit -m "Atualizar wiki" && git push
+```
+
+Regra: **cada funcionalidade nova atualiza a página correspondente da wiki no mesmo commit.**
+
+## Convenções
+
+- Lógica de servidor nos BlockEntities; o cliente só recebe estado empacotado.
+- Tudo o que é ajustável vai para `Config`.
+- Strings visíveis sempre por chave de tradução (`en_us` + `pt_br`/`pt_pt`).
+
+## Catálogo em PDF
+
+`python tools/make_catalog.py [versão] [--lang en|pt|all]` gera `docs/Advanced-Datacenter-Catalog.pdf` (inglês) e `docs/Advanced-Datacenter-Catalogo.pdf` (português); por omissão faz os dois (precisa das fontes Segoe UI do Windows). A versão impressa vem de `mod_version` (ou do argumento, por exemplo `0.7` antes de subir a versão). Os PDFs não estão no git: anexa os dois à release no GitHub. O catálogo tem:
+- um índice com o número de cada página (clicável) e marcadores no PDF;
+- um capítulo "Getting started" com os passos da primeira rede;
+- 13 capítulos, um por parte do mod (rede, servidores, armazenamento, SAN, logística, cloud, energia, refrigeração, máquinas, multiblocos, chips, componentes, minérios). Cada um abre com como funciona, uma caixa de factos principais e uma screenshot, e divide-se em subsecções;
+- em cada bloco e item: ícone, nome, id, descrição, onde é usado ("Used in", das receitas e das tags) e todas as receitas desenhadas (mesa de crafting, fornalha e máquinas, com tempo, FE e probabilidades de binning);
+- as plantas dos multiblocos no capítulo dos multiblocos;
+- um apêndice de referência rápida (discos, RAID, servidores, calor, máquinas, opções).
+
+Os capítulos e as descrições em inglês estão em `CHAPTERS` e `D`, no próprio script; os textos em português estão em `tools/catalog_pt.py` (os capítulos alinham pela ordem, e as listas de itens vêm do inglês). Os nomes vêm dos ficheiros de língua do mod e, para o vanilla em português, do índice de assets descarregado pelo Gradle. Um item novo que não esteja em nenhum capítulo, ou sem descrição em português, dá um aviso.
+
+Usa as texturas do mod e as do Minecraft vanilla, que vêm do jar `build/moddev/artifacts/*client-extra*.jar` (corre `./gradlew build` antes). Precisa do `reportlab` (`pip install reportlab`). Corre o script depois de `generate_assets.py` e `render_icons.py`.

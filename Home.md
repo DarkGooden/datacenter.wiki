@@ -1,1 +1,43 @@
-Welcome to the datacenter wiki!
+# Advanced Datacenter — Wiki
+
+[English](EN-Home)
+
+Bem-vindo à wiki do **Advanced Datacenter** (por ZetrixPT), um mod de armazenamento digital para Minecraft **1.21.1 / NeoForge** onde constróis e geres um datacenter: racks, discos, fibra ótica, energia e refrigeração.
+
+![Datacenter](images/screenshots/shot_front_day.png)
+
+## Para jogadores
+
+| Página | Conteúdo |
+|---|---|
+| [Primeiros passos](Primeiros-Passos) | Montar a primeira rede, passo a passo |
+| [Blocos e itens](Blocos-e-Itens) | Tudo o que o mod adiciona |
+| [Calor e refrigeração](Calor-e-Refrigeracao) | Temperatura, corredor quente/frio, contenção, chillers, imersão, PUE |
+| [Clientes e faturação](Contratos-e-Faturacao) | Contratos com SLA, uptime e pagamentos |
+| [DataCoin](DataCoin) | Mineração com GPUs, saldo, carteiras, mercado e loja |
+| [Energia](Energia) | Consumo de FE e como alimentar a rede |
+| [Servidores e computação](Servidores-e-Computacao) | Chassis, placas-mãe, instalação do SO, CPU, RAM, GPU |
+| [Storage Array](Storage-Array) | Prateleiras de 12 discos com RAID 0/1/5/6/10 |
+| [SAN](SAN) | Volumes (LUNs) e mapeamento de terminais, módulos e autocrafting |
+| [Cloud](Cloud) | Terminais em qualquer dimensão, com latência |
+| [Produção](Producao) | Minérios, ligas, máquinas e o modo simples/realista |
+| [Multiblocos](Multiblocos) | Forno de arco, puxador de cristais e sala limpa |
+| [Fabrico de chips](Fabrico-de-Chips) | Do quartzo ao CPU: litografia e binning |
+| [Autocrafting](Autocrafting) | Fabricar itens a partir da rede |
+| [Importação, exportação e máquinas](Importacao-e-Exportacao) | Módulos em baús, fornalhas no autocrafting |
+| [Receitas](Receitas) | Como fabricar cada bloco e item |
+| [Configuração](Configuracao) | Todas as opções e o que fazem |
+
+📘 **Catálogo em PDF** (português e inglês), com um capítulo por parte do mod e todos os blocos, itens, receitas e plantas: anexado a cada [release](https://github.com/DarkGooden/datacenter/releases/latest)
+
+## Para quem desenvolve
+
+| Página | Conteúdo |
+|---|---|
+| [Arquitetura](Arquitetura) | Como o código está organizado e como a rede funciona |
+| [Desenvolvimento](Desenvolvimento) | Compilar, testar, gerar assets e screenshots |
+| [Roadmap](Roadmap) | O que vem a seguir |
+
+## Estado atual
+
+**Versão 0.8.0** — *Economia*: DataCoin minerado com as GPUs, carteiras, mercado, loja e aluguer de cloud; clientes com picos de carga e aluguer de armazenamento; padrões com fluidos de saída; wiki em inglês. **0.7.0** — *Automação*: Terminal sem Fios, redstone (Emissor de Nível, Gestor de Stock), fluidos na rede, padrões de processamento com fluidos, contenção de corredores, clientes com SLA e faturação, sons, avanços e o Manual no jogo. **0.6.0** — *Advanced Datacenter*: corredor quente/frio, PUE, cloud entre dimensões e máquinas (do mod e de outros mods) no autocrafting. **0.5.0** — datacenter real à GregTech: minérios e ligas, máquinas e multiblocos, fabrico de chips com litografia e binning, servidores bare metal com instalação de SO, SAN com volumes e mapeamento, energia própria. Antes disso: RAID, fitas, autocrafting, NOC.

@@ -1,0 +1,25 @@
+**[Início](Home)** · [English](EN-Home)
+
+**Jogar**
+- [Primeiros passos](Primeiros-Passos)
+- [Blocos e itens](Blocos-e-Itens)
+- [Servidores e computação](Servidores-e-Computacao)
+- [Storage Array (RAID)](Storage-Array)
+- [SAN (volumes)](SAN)
+- [Cloud (entre dimensões)](Cloud)
+- [Produção](Producao)
+- [Multiblocos](Multiblocos)
+- [Fabrico de chips](Fabrico-de-Chips)
+- [Autocrafting](Autocrafting)
+- [Importação, exportação e máquinas](Importacao-e-Exportacao)
+- [Calor e refrigeração](Calor-e-Refrigeracao)
+- [Clientes e faturação](Contratos-e-Faturacao)
+- [DataCoin](DataCoin)
+- [Energia](Energia)
+- [Receitas](Receitas)
+- [Configuração](Configuracao)
+
+**Desenvolver**
+- [Arquitetura](Arquitetura)
+- [Desenvolvimento](Desenvolvimento)
+- [Roadmap](Roadmap)
