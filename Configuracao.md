@@ -175,6 +175,8 @@ Ver [Clientes e faturação](Contratos-e-Faturacao).
 
 ## `[crypto]`
 
+> Sem efeito na 0.9.0: a crypto está desligada.
+
 Ver [DataCoin](DataCoin).
 
 | Opção | Padrão | Descrição |
